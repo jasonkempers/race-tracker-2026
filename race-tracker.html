@@ -21,6 +21,7 @@
     --text2: #94a3b8;
     --bike: #6c63ff;
     --run: #ff6584;
+    --combo: #22d3ee;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -86,6 +87,7 @@
   .tab.active { background: var(--surface2); color: var(--text); }
   .tab.bike.active { color: var(--bike); }
   .tab.run.active { color: var(--run); }
+  .tab.combo.active { color: var(--combo); }
 
   .filter-bar {
     display: flex;
@@ -185,6 +187,7 @@
   }
   .tag-type-bike { background: rgba(108,99,255,0.15); color: var(--bike); }
   .tag-type-run { background: rgba(255,101,132,0.15); color: var(--run); }
+  .tag-type-combo { background: rgba(34,211,238,0.15); color: var(--combo); }
   .tag-uci { background: rgba(59,130,246,0.15); color: var(--blue); }
   .tag-featured { background: rgba(245,158,11,0.15); color: var(--yellow); }
   .tag-charity { background: rgba(16,185,129,0.15); color: var(--green); }
@@ -317,6 +320,7 @@
 
   @media (max-width: 768px) {
     .main { padding: 16px; }
+    .tab { padding: 8px 10px; }
     .race-card { grid-template-columns: 70px 1fr; }
     .race-actions { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
     .form-row { grid-template-columns: 1fr; }
@@ -351,6 +355,7 @@
     <button class="tab bike active" onclick="setTab('all')">All Races</button>
     <button class="tab bike" onclick="setTab('bike')">🚵 Cycling</button>
     <button class="tab run" onclick="setTab('run')">🏃 Running</button>
+    <button class="tab combo" onclick="setTab('combo')">🏃🚵 Combo</button>
   </div>
 
   <div class="stats-row" id="stats-row"></div>
@@ -398,6 +403,7 @@
         <select class="form-select" id="f-type">
           <option value="bike">🚵 Cycling / Gravel</option>
           <option value="run">🏃 Running</option>
+          <option value="combo">🏃🚵 Run + Bike Combo</option>
         </select>
       </div>
     </div>
@@ -681,6 +687,104 @@ let races = [
     url: "https://www.boxingdayrun.ca",
     tags: ["featured"],
     notes: "103rd running — Canada's second-oldest road race. Noon start, King William & Hughson St N, three blocks from the downtown YMCA; downtown streets out onto the paved waterfront trail. Same-day registration opens 10:00am, so entry is effectively guaranteed — the one race left this year that cannot sell out from under you. 16.1km is the closest remaining distance to a 20K."
+  },
+
+  // ── FEB–MAR 2027 ──────────────────────────────────────────
+  {
+    id: 20,
+    name: "Hart House Indoor Triathlon",
+    type: "combo",
+    date: "2027-02-06",
+    location: "Hart House, U of T, Toronto, ON",
+    distances: "15 min swim, 15 min stationary bike, 15 min track run",
+    status: "interested",
+    url: "https://www.harthouseregistration.ca/Program/GetProgramDetails?courseId=3fe2ae42-8259-46c1-bf9a-c337ce9a20b9",
+    tags: ["featured"],
+    notes: "Closest combo to home. All indoors, scored on distance covered in each 15-minute block; solo or 3-person relay. As of Dec 28, 2026: 31 solo and 9 relay spots left, $24 to $65 depending on category. Early bird ends Dec 31; registration closes Jan 23. The registration page does not show the race date. Feb 6 is from Hart House's events listing, so confirm it before paying."
+  },
+  {
+    id: 21,
+    name: "Woodstock Fat Bike Race",
+    type: "bike",
+    date: "2027-02-14",
+    location: "The Pines, Woodstock, ON",
+    distances: "TBD",
+    status: "maybe",
+    url: "https://woodstockcyclingclub.ca/2027-fat-bike-race/",
+    tags: [],
+    notes: "The only outdoor bike race found in southern Ontario for Feb or Mar 2027. Typically 10am to 2pm on Family Day Sunday. Minimum 3.8-inch tires, so you need a fat bike. Registration opens Jan 1 on CCN Bikes; fee and distances not posted yet. Same day as Re-Fridgee-Eighter."
+  },
+  {
+    id: 22,
+    name: "Re-Fridgee-Eighter",
+    type: "run",
+    date: "2027-02-14",
+    location: "University Stadium, Waterloo, ON",
+    distances: "8 miles (12.9km), 5km",
+    status: "interested",
+    url: "https://raceroster.com/events/2027/125384/re-fridgee-eighter-2027",
+    tags: [],
+    notes: "9:00am start, three identical loops for the 8 mile. $67.55 until Jan 10, then $73.00. 157 spots left in the 8 mile as of Dec 28, 2026. Non-refundable. Same day as the Woodstock fat bike race."
+  },
+  {
+    id: 23,
+    name: "Abominable Snow Tri: Duathlon",
+    type: "combo",
+    date: "2027-02-21",
+    location: "Cannonsburg Ski Area, Belmont, MI",
+    distances: "~5km trail run, ~10km fat bike",
+    status: "maybe",
+    url: "https://www.trisignup.com/Race/MI/Belmont/TheAbominableSnowTri",
+    tags: [],
+    notes: "Real outdoor run-then-bike, and the organizers say it is the last year. Fat bike with 3.8-inch or wider tires is mandatory, snow or not; local rentals are available. Start is about 8:05am, so plan to stay over (about 555km from Mississauga, plus the border). US$65 plus fee until Dec 31, then US$70 plus fee."
+  },
+  {
+    id: 24,
+    name: "Chilly Half Marathon",
+    type: "run",
+    date: "2027-02-28",
+    location: "Burlington, ON",
+    distances: "21.1km",
+    status: "interested",
+    url: "https://raceroster.com/events/2027/113147/2027-chilly-half-marathon",
+    tags: ["featured"],
+    notes: "Flat, certified half with a 10:05am start and a 3.5 hour limit. Best local match for the 20k goal. $165.64 until Jan 5, then the price changes. Transferable but non-refundable. Open as of Dec 28, 2026."
+  },
+  {
+    id: 25,
+    name: "Frigid 10K & Frosty 5K",
+    type: "run",
+    date: "2027-03-07",
+    location: "Hamilton, ON",
+    distances: "10km, 5km",
+    status: "maybe",
+    url: "https://raceroster.com/events/2027/120742/frigid-10k-and-frosty-5k",
+    tags: [],
+    notes: "10:00am start. 10K is $79.63 until Jan 16, then $85.07. Switches to a virtual race with no refund if the in-person event cannot go ahead."
+  },
+  {
+    id: 26,
+    name: "March Classic Duathlon",
+    type: "combo",
+    date: "2027-03-14",
+    location: "Central Park, New York, NY",
+    distances: "2.2mi run, 12mi bike, 2.2mi run",
+    status: "maybe",
+    url: "https://nytri.org/marchclassicduo-regandraceinfo-321-2027/",
+    tags: [],
+    notes: "40th running, and the only outdoor run-bike race found that does not need a fat bike. Hilly: two 6-mile loops with about 250ft of climbing each. 7:00am start with race-morning pickup only (5:30 to 6:45am), on the day the clocks go forward. No licence needed; bike rentals available. US$91.10 with fee until Dec 31, then it goes up. No refunds or transfers."
+  },
+  {
+    id: 27,
+    name: "Toronto St. Patrick's Day Run",
+    type: "run",
+    date: "2027-03-14",
+    location: "Evergreen Brick Works, Toronto, ON",
+    distances: "10km, 5km",
+    status: "maybe",
+    url: "https://raceroster.com/events/2027/134642/2027-toronto-st-patricks-day-run",
+    tags: [],
+    notes: "10K is $89.39 until Jan 14, then $94.83. Clocks go forward that morning."
   }
 ];
 
@@ -753,8 +857,8 @@ function renderTagBadge(tag) {
 
 function renderRace(race) {
   const dt = formatDate(race.date);
-  const typeClass = race.type === 'bike' ? 'tag-type-bike' : 'tag-type-run';
-  const typeLabel = race.type === 'bike' ? '🚵 Cycling' : '🏃 Running';
+  const typeClass = { bike: 'tag-type-bike', run: 'tag-type-run', combo: 'tag-type-combo' }[race.type];
+  const typeLabel = { bike: '🚵 Cycling', run: '🏃 Running', combo: '🏃🚵 Combo' }[race.type];
 
   // Detect same-day conflicts among "doing" races
   const conflicts = races.filter(r => r.id !== race.id && r.date === race.date && (r.status === 'doing' || race.status === 'doing'));
@@ -833,7 +937,7 @@ function render() {
 function setTab(tab) {
   currentTab = tab;
   document.querySelectorAll('.tab').forEach((t, i) => {
-    t.classList.toggle('active', ['all','bike','run'][i] === tab);
+    t.classList.toggle('active', ['all','bike','run','combo'][i] === tab);
   });
   render();
 }
@@ -986,7 +1090,7 @@ function exportICS(filterStatus) {
       `SUMMARY:🏁 ${escapeICS(r.name)}\r\n` +
       `LOCATION:${escapeICS(r.location)}\r\n` +
       `DESCRIPTION:${desc}\r\n` +
-      `CATEGORIES:${r.type === 'bike' ? 'CYCLING' : 'RUNNING'}\r\n` +
+      `CATEGORIES:${{ bike: 'CYCLING', run: 'RUNNING', combo: 'MULTISPORT' }[r.type]}\r\n` +
       'END:VEVENT';
   });
 
