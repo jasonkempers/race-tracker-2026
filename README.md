@@ -1,6 +1,6 @@
 # 🏁 Jason's 2026 Race Tracker
 
-A personal race planning tool for Ontario gravel cycling and running events across the 2026 season — spring through late fall.
+A personal race planning tool for Ontario gravel cycling and running events across the 2026 season, plus February and March 2027.
 
 **Live:** https://jasonkempers.github.io/race-tracker-2026/race-tracker.html
 
@@ -8,7 +8,7 @@ A personal race planning tool for Ontario gravel cycling and running events acro
 
 ## What it does
 
-- Tracks 19 pre-loaded Ontario races (7 cycling/gravel, 12 running)
+- Tracks 27 pre-loaded races: 8 cycling/gravel, 16 running, 3 run + bike combos (all in Ontario except two US duathlons)
 - Mark each race as **Interested / Doing / Maybe / Skip**
 - One-click **Add to Google Calendar** per race
 - Export your "Doing" races as a `.ics` file to import into any calendar
@@ -31,6 +31,7 @@ A personal race planning tool for Ontario gravel cycling and running events acro
 | Blue Mountains Gravel Fondo | Jun 20 | ~120km, ~80km |
 | Rideau Lakes Cycle Tour | Jun 20–21 | 210km, 171km, 170km |
 | Reggie Ramble Gravel Grinder | Jul 11 | 200km, 130km, 65km |
+| Woodstock Fat Bike Race | Feb 14, 2027 | TBD |
 
 ### 🏃 Running
 | Race | Date | Distance |
@@ -47,8 +48,19 @@ A personal race planning tool for Ontario gravel cycling and running events acro
 | Niagara Falls 10K, Half & Marathon | Oct 25 | 42km, 21.1km, 10km |
 | Hamilton Marathon Road2Hope | Nov 1 | 42km, 21.1km, 10km, 5km |
 | Boxing Day 10 Miler (Hamilton) | Dec 26 | 16.1km, 6.4km |
+| Re-Fridgee-Eighter (Waterloo) | Feb 14, 2027 | 12.9km, 5km |
+| Chilly Half Marathon (Burlington) | Feb 28, 2027 | 21.1km |
+| Frigid 10K & Frosty 5K (Hamilton) | Mar 7, 2027 | 10km, 5km |
+| Toronto St. Patrick's Day Run | Mar 14, 2027 | 10km, 5km |
 
-> **Availability note (as of Oct 6, 2026):** every fall half marathon in range has sold out — Toronto Waterfront (transfer/charity only), Niagara Falls, and now Road2Hope's half. Road2Hope's 5K/10K/marathon stay open until ~Oct 27. The Boxing Day 10 Miler takes same-day registration and cannot sell out.
+### 🏃🚵 Combo
+| Race | Date | Format |
+|------|------|--------|
+| Hart House Indoor Triathlon (Toronto) | Feb 6, 2027 | 15 min each: swim, stationary bike, track run |
+| Abominable Snow Tri: Duathlon (Belmont, MI) | Feb 21, 2027 | ~5km trail run, ~10km fat bike |
+| March Classic Duathlon (New York, NY) | Mar 14, 2027 | 2.2mi run, 12mi bike, 2.2mi run |
+
+> **Availability note (as of Dec 28, 2026):** every 2026 race above has passed. All the 2027 races are open for registration except Woodstock, which opens Jan 1. Dec 31 is the last day at the current price for all three combo races, and Hart House had 31 solo spots left. No outdoor duathlon was found in Ontario for February or March; the organizer of Ottawa's May 22 race bills it as the province's earliest of 2027.
 
 ---
 
@@ -78,7 +90,7 @@ Edit the `races` array at the top of the `<script>` block in `race-tracker.html`
 {
   id: 1,
   name: "Paris to Ancaster (P2A)",
-  type: "bike",           // "bike" or "run"
+  type: "bike",           // "bike", "run" or "combo"
   date: "2026-04-26",
   location: "Paris → Ancaster, ON",
   distances: "110km, 60km, 30km",
